@@ -477,6 +477,10 @@ Use the following in your markdown file to include any other markdown file:
 The path of the file is with respect to the working directory where `pandoc` is
 executed.
 
+Use `shift-heading-level-by=1` on the include block to move its headings down
+one level. In Vim help, headings that were level 1 or 2 before the include
+shift still get tags. The table of contents uses the shifted levels.
+
 
 CODEBLOCKS                                *panvimdoc-specification-codeblocks*
 
@@ -531,9 +535,9 @@ Notice that both headings and subheadings have tags.
 
 SUB HEADING 3 ~
 
-Sub headings are upper cased, but do not have tags. They are also not included
-in the TOC. They are suffixed with `~` which highlights as **bold** text when
-the file is viewed on GitHub.
+Level-3 headings use uppercase and are not in the table of contents. A heading
+shifted down from level 1 or 2 by an include block gets a tag. Other level-3
+headings end in `~` for Vim help highlighting.
 
 
 MARKDOWN LINKS                              *panvimdoc-heading-markdown-links*
