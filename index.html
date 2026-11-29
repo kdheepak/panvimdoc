@@ -326,6 +326,7 @@ file.  Check there that it shows up properly: |local-additions|.</code></pre>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="in">README.md</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
 <p>The path of the file is with respect to the working directory where <code>pandoc</code> is executed.</p>
+<p>Use <code>shift-heading-level-by=1</code> on the include block to move its headings down one level. In Vim help, headings that were level 1 or 2 before the include shift still get tags. The table of contents uses the shifted levels.</p>
 <h2 id="codeblocks">Codeblocks</h2>
 <pre><code>Multi line Code blocks are indented 4 spaces and
 
@@ -348,7 +349,7 @@ You can use codeblocks that have language as `vimdoc` to write raw vimdoc.
 <p>Sub headings are upper cased heading.</p>
 <p>Notice that both headings and subheadings have tags.</p>
 <h3 id="sub-heading-3">Sub Heading 3</h3>
-<p>Sub headings are upper cased, but do not have tags. They are also not included in the TOC. They are suffixed with <code>~</code> which highlights as <strong>bold</strong> text when the file is viewed on GitHub.</p>
+<p>Level-3 headings use uppercase and are not in the table of contents. A heading shifted down from level 1 or 2 by an include block gets a tag. Other level-3 headings end in <code>~</code> for Vim help highlighting.</p>
 <h2 id="markdown-links">Markdown Links</h2>
 <p>You can use markdown links in vimdoc.</p>
 <div class="sourceCode" id="cb16"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>You can link to the tags by using <span class="co">[</span><span class="ot">sub heading 2</span><span class="co">](#sub-heading-2)</span>.</span></code></pre></div>
