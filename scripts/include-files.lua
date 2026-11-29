@@ -8,6 +8,7 @@ PANDOC_VERSION:must_be_at_least("3.0")
 local List = require("pandoc.List")
 local path = require("pandoc.path")
 local system = require("pandoc.system")
+local writing_vimdoc = path.filename(FORMAT) == "panvimdoc.lua"
 
 function P(s)
   require("scripts.logging").temp(s)
@@ -30,9 +31,13 @@ end
 --- Update contents of included file
 local function update_contents(blocks, shift_by, include_path)
   local update_contents_filter = {
-    -- Shift headings in block list by given number
     Header = function(header)
-      if shift_by then
+      if shift_by and shift_by ~= 0 then
+        if writing_vimdoc then
+          -- Keep the first level across nested shifts without adding attributes to HTML.
+          local attrs = header.attributes
+          attrs["panvimdoc-original-level"] = attrs["panvimdoc-original-level"] or tostring(header.level)
+        end
         header.level = header.level + shift_by
       end
       return header

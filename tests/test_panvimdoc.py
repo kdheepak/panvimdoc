@@ -274,6 +274,21 @@ def run_panvimdoc_shell(
     return (workdir / "doc" / "test.txt").read_text(encoding="utf-8").splitlines()
 
 
+def test_shifted_include_does_not_add_vimdoc_attributes_to_html(tmp_path):
+    (tmp_path / "keymap.md").write_text("## Presets\n", encoding="utf-8")
+
+    completed = subprocess.run(
+        ["pandoc", "-L", str(ROOT / "scripts" / "include-files.lua"), "-t", "html"],
+        cwd=tmp_path,
+        input="```{.include shift-heading-level-by=1}\nkeymap.md\n```\n",
+        capture_output=True,
+        check=True,
+        text=True,
+    )
+
+    assert completed.stdout.strip() == '<h3 id="presets">Presets</h3>'
+
+
 def test_panvimdoc_shell_omits_the_date_when_no_date_is_true() -> None:
     with tempfile.TemporaryDirectory() as tmpdir:
         lines = run_panvimdoc_shell(Path(tmpdir), "--no-date", "true")
