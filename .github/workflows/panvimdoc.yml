@@ -1,6 +1,12 @@
 name: panvimdoc
 
-on: [push]
+# Only publish generated Vim help after changes reach main.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
 
 jobs:
   custom_test:
@@ -17,4 +23,3 @@ jobs:
       - uses: stefanzweifel/git-auto-commit-action@v7.2.1
         with:
           commit_message: "Auto generate docs"
-          branch: ${{ github.head_ref }}
