@@ -1,5 +1,5 @@
 *panvimdoc.txt*                                Convert Markdown docs to Vimdoc
-                             For NVIM v0.12.7    Last change: 2026 December 06
+                             For NVIM v0.12.7    Last change: 2026 December 11
 
 ==============================================================================
 Table of Contents                                *panvimdoc-table-of-contents*
