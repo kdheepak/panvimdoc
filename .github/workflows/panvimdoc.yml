@@ -14,12 +14,12 @@ jobs:
     name: pandoc to vimdoc
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.5.0
+      - uses: jdx/mise-action@v5.6.2
         with:
           install: true
           cache: true
       - name: Build vimdoc
         run: mise tasks run panvimdoc:build
-      - uses: stefanzweifel/git-auto-commit-action@v7.2.1
+      - uses: stefanzweifel/git-auto-commit-action@v7.3.1
         with:
           commit_message: "Auto generate docs"
