@@ -41,6 +41,8 @@ jobs:
           base: main
           branch: automation/mise-lockfile
           delete-branch: true
+          # GitHub copies the author into the squash commit's Co-authored-by line.
+          author: kdheepak <kdheepak@users.noreply.github.com>
           commit-message: "chore(deps): update mise lockfile"
           title: "chore(deps): update mise lockfile"
           body: |
